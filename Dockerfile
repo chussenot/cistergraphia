@@ -10,7 +10,7 @@
 # moved, a digest cannot, so the image built is the one that was reviewed.
 # Dependabot proposes the next one (tag and digest together).
 
-FROM ruby:4.0.9-slim@sha256:e41d40671d359ccc3431371e0af7c6430bd1b3886b47ac0667443525b7dcec1a AS gems
+FROM ruby:4.1.0-slim@sha256:3f3a5326879d9881702b780805a42d9b2865ba103564f66a60c7eb8adcfeac6a AS gems
 ENV BUNDLE_WITHOUT=development:test \
     BUNDLE_DEPLOYMENT=1 \
     BUNDLE_PATH=/usr/local/bundle \
@@ -23,7 +23,7 @@ COPY Gemfile Gemfile.lock ./
 RUN bundle install \
     && rm -rf "${BUNDLE_PATH}"/ruby/*/cache
 
-FROM ruby:4.0.9-slim@sha256:e41d40671d359ccc3431371e0af7c6430bd1b3886b47ac0667443525b7dcec1a
+FROM ruby:4.1.0-slim@sha256:3f3a5326879d9881702b780805a42d9b2865ba103564f66a60c7eb8adcfeac6a
 ENV RACK_ENV=production \
     BUNDLE_WITHOUT=development:test \
     BUNDLE_DEPLOYMENT=1 \
